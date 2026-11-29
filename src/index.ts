@@ -31,6 +31,7 @@ import { internalUserLinkedProviderDelete } from './api/internal/users/[userId]/
 import { internalUserSessionsGet } from './api/internal/users/[userId]/sessions/get';
 import { internalUserSessionDelete } from './api/internal/users/[userId]/sessions/[sessionId]/delete';
 import { metaGet } from './api/meta/get';
+import { versionGet } from './api/version/get';
 import { permissionsGet } from './api/permissions/get';
 import { permissionScopesGet } from './api/permissions/scopes/get';
 import { uploadVerifyGet } from './api/upload/verify/get';
@@ -74,6 +75,7 @@ const app = new Elysia({ adapter: CloudflareAdapter, aot: false, normalize: 'typ
   .use(uploadVerifyPost(env))
   .use(uploadVerifyGet(env))
   .use(metaGet(env))
+  .use(versionGet(env))
   .use(assetLinksGet(env))
   .use(apiProxyMojangGet())
   .use(apiProxyGithubGet())

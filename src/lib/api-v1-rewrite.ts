@@ -1,5 +1,6 @@
 export function rewriteLegacyApiPath(pathname: string): string | null {
   if (pathname === '/') return null;
+  if (pathname === '/api/version') return null;
   if (pathname === '/api/v1' || pathname.startsWith('/api/v1/')) return null;
   if (pathname === '/api') return '/api/v1';
   if (pathname.startsWith('/api/')) return `/api/v1/${pathname.slice('/api/'.length)}`;

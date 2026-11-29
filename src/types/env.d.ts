@@ -3,6 +3,7 @@ export {};
 declare global {
   interface Env {
     APP_ENV: 'local' | 'preview' | 'production';
+    SERVER_VERSION?: string;
     CDN_DB: D1Database;
     AUTH_URL: string;
     CDN_BASE_URL: string;

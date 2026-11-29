@@ -18,6 +18,15 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Embed the server version
+        id: server-version
+        shell: bash
+        run: |
+          version=$(jq -r '."."' .release-please-manifest.json)
+          short=$(git rev-parse --short HEAD)
+          server_version="${version}-${short}-${GITHUB_REF_NAME}"
+          echo "SERVER_VERSION=${server_version}" >> "$GITHUB_ENV"
+          echo "vars_json=$(jq -c --arg v "$server_version" '. + {SERVER_VERSION: $v}' <<< '${{ toJSON(vars) }}')" >> "$GITHUB_OUTPUT"
       - name: Apply D1 migrations
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_API_TOKEN }}
@@ -26,7 +35,7 @@ jobs:
         uses: Karasu-Lab/WorkersDeploy@v3
         with:
           exclude: CLOUDFLARE_D1_API_TOKEN
-          vars-json: ${{ toJSON(vars) }}
+          vars-json: ${{ steps.server-version.outputs.vars_json }}
           secrets-json: ${{ toJSON(secrets) }}
 
   preview:
@@ -41,6 +50,15 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Embed the server version
+        id: server-version
+        shell: bash
+        run: |
+          version=$(jq -r '."."' .release-please-manifest.json)
+          short=$(git rev-parse --short HEAD)
+          server_version="${version}-${short}-${GITHUB_REF_NAME}"
+          echo "SERVER_VERSION=${server_version}" >> "$GITHUB_ENV"
+          echo "vars_json=$(jq -c --arg v "$server_version" '. + {SERVER_VERSION: $v}' <<< '${{ toJSON(vars) }}')" >> "$GITHUB_OUTPUT"
       - name: Apply D1 migrations
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_API_TOKEN }}
@@ -49,5 +67,5 @@ jobs:
         uses: Karasu-Lab/WorkersDeploy@v3
         with:
           exclude: CLOUDFLARE_D1_API_TOKEN
-          vars-json: ${{ toJSON(vars) }}
+          vars-json: ${{ steps.server-version.outputs.vars_json }}
           secrets-json: ${{ toJSON(secrets) }}

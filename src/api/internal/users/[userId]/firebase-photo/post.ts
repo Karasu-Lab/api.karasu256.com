@@ -11,7 +11,7 @@ export const internalUserFirebasePhotoPost = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .post('/internal/users/:userId/firebase-photo', async ({ params, body }) => {
+    .post('/api/v1/internal/users/:userId/firebase-photo', async ({ params, body }) => {
       const parsed = photoBodySchema.safeParse(body);
       if (!parsed.success) throw parsed.error;
       const link = await withDataSource(env, (dataSource) =>

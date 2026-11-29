@@ -7,7 +7,7 @@ export const internalUserLinkedProvidersGet = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .get('/internal/users/:userId/linked-providers', async ({ params }) => {
+    .get('/api/v1/internal/users/:userId/linked-providers', async ({ params }) => {
       const rows = await withDataSource(env, (dataSource) =>
         dataSource.getRepository(Account).find({ where: { userId: params.userId }, select: { providerId: true } })
       );

@@ -3,7 +3,7 @@ import { NotFoundError } from '../../../../../../lib/errors';
 import { OAuthProviderCatalog } from '../../../../../../lib/oauth-providers';
 
 export const apiAssetsOauthProvidersGet = () =>
-  new Elysia().get('/api/assets/oauth/providers/:providersId', ({ params }) => {
+  new Elysia().get('/api/v1/assets/oauth/providers/:providersId', ({ params }) => {
     const svg = OAuthProviderCatalog.renderSvg(params.providersId);
     if (!svg) throw new NotFoundError();
     return new Response(svg, {

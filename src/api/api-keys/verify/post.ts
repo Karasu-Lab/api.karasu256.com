@@ -22,7 +22,7 @@ function groupByOperation(permissionIds: readonly string[]): OperationPermission
 }
 
 export const apiKeysVerifyPost = (env: Env) =>
-  new Elysia().post('/api-keys/verify', async ({ body }) => {
+  new Elysia().post('/api/v1/api-keys/verify', async ({ body }) => {
     const parsed = verifyBodySchema.safeParse(body);
     if (!parsed.success) throw parsed.error;
     const verified = await verifyApiKey(parsed.data.key, env);

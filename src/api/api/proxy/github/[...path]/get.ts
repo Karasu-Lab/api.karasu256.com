@@ -11,14 +11,14 @@ import { NotFoundError } from '../../../../../lib/errors';
  * the file readable to the web app that asked for it.
  *
  * The path after the prefix reaches github.com unchanged:
- * /api/proxy/github/<owner>/<repo>/releases/latest/download/<file>
+ * /api/v1/proxy/github/<owner>/<repo>/releases/latest/download/<file>
  * serves that release file. Only release download paths are relayed.
  * `latest` moves with every release, so the responses are not cached
  * here; the reader gates freshness on the checksum file it fetches
  * through this same route.
  */
 export const apiProxyGithubGet = () =>
-  new Elysia().get('/api/proxy/github/*', async ({ request, params }) => {
+  new Elysia().get('/api/v1/proxy/github/*', async ({ request, params }) => {
     const path = params['*'];
     if (!/^[^/]+\/[^/]+\/releases\/(?:latest\/download|download\/[^/]+)\/.+/.test(path)) throw new NotFoundError('not found');
     const upstream = await fetch(`https://github.com/${path}${new URL(request.url).search}`);

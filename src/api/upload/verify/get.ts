@@ -13,7 +13,7 @@ export const uploadVerifyGet = (env: Env) =>
   new Elysia()
     .derive(deriveSession(env))
     .onBeforeHandle(requireSession)
-    .get('/upload/verify', async ({ query }) => {
+    .get('/api/v1/upload/verify', async ({ query }) => {
       const parsed = verifyQuerySchema.safeParse(query);
       if (!parsed.success) throw parsed.error;
       const data = parsed.data;

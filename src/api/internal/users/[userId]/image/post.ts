@@ -10,7 +10,7 @@ export const internalUserImagePost = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .post('/internal/users/:userId/image', async ({ params, body }) => {
+    .post('/api/v1/internal/users/:userId/image', async ({ params, body }) => {
       const parsed = imageBodySchema.safeParse(body);
       if (!parsed.success) throw parsed.error;
       const result = await withDataSource(env, (dataSource) =>

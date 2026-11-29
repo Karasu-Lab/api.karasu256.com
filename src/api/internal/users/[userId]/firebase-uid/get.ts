@@ -7,7 +7,7 @@ export const internalUserFirebaseUidGet = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .get('/internal/users/:userId/firebase-uid', async ({ params }) => {
+    .get('/api/v1/internal/users/:userId/firebase-uid', async ({ params }) => {
       const link = await withDataSource(env, (dataSource) =>
         dataSource.getRepository(FirebaseUser).findOne({ where: { userId: params.userId }, select: { firebaseUid: true } })
       );

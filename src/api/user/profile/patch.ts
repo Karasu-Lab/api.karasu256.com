@@ -9,7 +9,7 @@ const updateProfileBodySchema = z.object({ name: z.string().nullable() });
 
 export const userProfilePatch = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).patch(
-    '/user/profile',
+    '/api/v1/user/profile',
     async ({ auth, body }) => {
       const parsed = updateProfileBodySchema.safeParse(body);
       if (!parsed.success) throw parsed.error;

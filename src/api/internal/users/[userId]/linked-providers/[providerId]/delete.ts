@@ -8,7 +8,7 @@ export const internalUserLinkedProviderDelete = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .delete('/internal/users/:userId/linked-providers/:providerId', async ({ params, set }) => {
+    .delete('/api/v1/internal/users/:userId/linked-providers/:providerId', async ({ params, set }) => {
       const result = await withDataSource(env, (dataSource) =>
         dataSource.getRepository(Account).delete({ userId: params.userId, providerId: params.providerId })
       );

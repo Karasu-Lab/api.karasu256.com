@@ -5,7 +5,7 @@ import { NotFoundError } from '../../../lib/errors';
 
 export const githubUserGet = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).get(
-    '/github/user',
+    '/api/v1/github/user',
     async ({ auth }) => {
       const user = await fetchGithubUser(env, auth!.userId);
       if (!user) throw new NotFoundError('github_not_linked');

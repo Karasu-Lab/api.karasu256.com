@@ -7,7 +7,7 @@ import { BadRequestError, NotFoundError, PayloadTooLargeError } from '../../../.
 
 export const userProfileImagePost = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).post(
-    '/user/profile/image',
+    '/api/v1/user/profile/image',
     async ({ auth, body }) => {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(body.file.type)) throw new BadRequestError('Unsupported image type. Allowed: jpeg, png, webp.');
       if (body.file.size > 5 * 1024 * 1024) throw new PayloadTooLargeError('File exceeds 5 MB limit');

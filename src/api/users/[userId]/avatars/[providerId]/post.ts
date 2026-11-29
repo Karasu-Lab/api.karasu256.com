@@ -7,7 +7,7 @@ const providerAvatarBodySchema = z.object({ source: z.string().min(1) });
 
 export const userAvatarProviderPost = (env: Env) =>
   new Elysia().post(
-    '/users/:userId/avatars/:providerId',
+    '/api/v1/users/:userId/avatars/:providerId',
     async ({ params, body }) => {
       const parsed = providerAvatarBodySchema.safeParse(body);
       if (!parsed.success) throw parsed.error;

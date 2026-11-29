@@ -39,6 +39,7 @@ import { userProfileGet } from './api/user/profile/get';
 import { userProfilePatch } from './api/user/profile/patch';
 import { userProfileImageGet } from './api/user/profile/image/get';
 import { userProfileImagePost } from './api/user/profile/image/post';
+import { rewriteLegacyApiRequest } from './lib/api-v1-rewrite';
 
 const env = resolveEnv(cfEnv as Env);
 
@@ -96,6 +97,6 @@ export default {
       startupMigrations = runStartupMigrations(env).catch((error) => console.error('Startup migrations failed', error));
       ctx.waitUntil(startupMigrations);
     }
-    return app.fetch(normalizePath(request));
+    return app.fetch(rewriteLegacyApiRequest(normalizePath(request)));
   },
 };

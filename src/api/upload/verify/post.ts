@@ -16,7 +16,7 @@ export const uploadVerifyPost = (env: Env) =>
   new Elysia()
     .derive(deriveSession(env))
     .onBeforeHandle(requireSession)
-    .post('/upload/verify', async ({ session, body }) => {
+    .post('/api/v1/upload/verify', async ({ session, body }) => {
       const parsed = uploadVerifyRequestSchema.safeParse(body);
       if (!parsed.success) throw parsed.error;
       const data = parsed.data;

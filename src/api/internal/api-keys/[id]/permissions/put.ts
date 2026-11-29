@@ -8,7 +8,7 @@ import { BadRequestError } from '../../../../../lib/errors';
 const grantPermissionsBodySchema = z.object({ permissions: z.array(z.string()) });
 
 export const internalApiKeyPermissionsPut = (env: Env) =>
-  new Elysia().onBeforeHandle(requireInternalCaller(env)).put('/internal/api-keys/:id/permissions', async ({ params, body }) => {
+  new Elysia().onBeforeHandle(requireInternalCaller(env)).put('/api/v1/internal/api-keys/:id/permissions', async ({ params, body }) => {
     const parsed = grantPermissionsBodySchema.safeParse(body);
     if (!parsed.success) throw parsed.error;
     try {

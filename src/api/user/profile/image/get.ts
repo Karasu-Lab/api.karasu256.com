@@ -5,7 +5,7 @@ import { NotFoundError } from '../../../../lib/errors';
 
 export const userProfileImageGet = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).get(
-    '/user/profile/image',
+    '/api/v1/user/profile/image',
     async ({ auth }) => {
       const object = await env.CLOUDFLARE_IMAGES.get(avatarKey(auth!.userId));
       if (!object) throw new NotFoundError();

@@ -9,7 +9,7 @@ export const internalUserSessionsGet = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .get('/internal/users/:userId/sessions', async ({ params, query }) => {
+    .get('/api/v1/internal/users/:userId/sessions', async ({ params, query }) => {
       const parsed = sessionsQuerySchema.safeParse(query);
       if (!parsed.success) throw parsed.error;
       return listActiveSessions(env, params.userId, parsed.data.sessionId);

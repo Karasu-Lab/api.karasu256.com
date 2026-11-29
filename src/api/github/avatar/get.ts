@@ -5,7 +5,7 @@ import { BadGatewayError, NotFoundError } from '../../../lib/errors';
 
 export const githubAvatarGet = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).get(
-    '/github/avatar',
+    '/api/v1/github/avatar',
     async ({ auth }) => {
       const user = await fetchGithubUser(env, auth!.userId);
       if (!user) throw new NotFoundError('github_not_linked');

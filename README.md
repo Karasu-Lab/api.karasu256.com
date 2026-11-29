@@ -31,7 +31,7 @@ If one of these secrets is unset, the sync falls back to the default in the work
 
 | Name | Used for |
 | --- | --- |
-| `ANDROID_DEEPLINK_INFO` | The Android asset link configuration that `/asset-links` serves, in the JSON format below |
+| `ANDROID_DEEPLINK_INFO` | The Android asset link configuration that `/api/v1/asset-links` serves, in the JSON format below |
 
 `ANDROID_DEEPLINK_INFO` holds the statements in the standard Digital Asset Links format:
 
@@ -50,4 +50,4 @@ If one of these secrets is unset, the sync falls back to the default in the work
 ]
 ```
 
-`/asset-links` serves this JSON as-is. When the variable is unset or malformed, `/asset-links` responds 503 with the reason instead of statements that trust no app.
+`/api/v1/asset-links` serves this JSON as-is. When the variable is unset or malformed, `/api/v1/asset-links` responds 503 with the reason instead of statements that trust no app.

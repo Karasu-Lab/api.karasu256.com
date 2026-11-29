@@ -6,7 +6,7 @@ import { withPermissionService } from '../../../../lib/permission-service';
 const grantedPermissionsQuerySchema = z.object({ ids: z.string() });
 
 export const internalApiKeyPermissionsGet = (env: Env) =>
-  new Elysia().onBeforeHandle(requireInternalCaller(env)).get('/internal/api-keys/permissions', async ({ query }) => {
+  new Elysia().onBeforeHandle(requireInternalCaller(env)).get('/api/v1/internal/api-keys/permissions', async ({ query }) => {
     const parsed = grantedPermissionsQuerySchema.safeParse(query);
     if (!parsed.success) throw parsed.error;
     const ids = parsed.data.ids.split(',').filter(Boolean);

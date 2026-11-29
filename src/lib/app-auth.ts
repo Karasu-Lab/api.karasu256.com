@@ -35,8 +35,9 @@ function spkiFromBase64(base64: string): string {
 
 export function internalUserId(pathname: string): string | null {
   const segments = pathname.split('/').filter(Boolean);
-  if (segments[0] !== 'internal' || segments[1] !== 'users' || !segments[2]) return null;
-  return decodeURIComponent(segments[2]);
+  const internal = segments[0] === 'api' && segments[1] === 'v1' ? segments.slice(2) : segments;
+  if (internal[0] !== 'internal' || internal[1] !== 'users' || !internal[2]) return null;
+  return decodeURIComponent(internal[2]);
 }
 
 const seenTokenIds = new Map<string, number>();
@@ -123,7 +124,8 @@ export async function verifyAppToken(request: Request, bodyText: string, configI
   if (claims.sub !== userId) return false;
   if (!consumeTokenId(claims.jti, claims.exp)) return false;
   if (claims.method !== request.method) return false;
-  if (claims.path !== url.pathname) return false;
+  const legacyPath = url.pathname.startsWith('/api/v1/') ? url.pathname.slice('/api/v1'.length) : url.pathname;
+  if (claims.path !== url.pathname && claims.path !== legacyPath) return false;
   if (claims.bodySha256 !== (await sha256Hex(bodyText))) return false;
   return true;
 }

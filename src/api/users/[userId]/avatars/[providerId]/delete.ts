@@ -4,7 +4,7 @@ import { requireUserPermission } from '../../../../../lib/guards';
 
 export const userAvatarProviderDelete = (env: Env) =>
   new Elysia().delete(
-    '/users/:userId/avatars/:providerId',
+    '/api/v1/users/:userId/avatars/:providerId',
     async ({ params }) => {
       await deleteProviderAvatar(env, params.userId, params.providerId);
       return new Response(null, { status: 204 });

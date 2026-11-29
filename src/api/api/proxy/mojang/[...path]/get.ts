@@ -9,13 +9,13 @@ import { Elysia } from 'elysia';
  * the web app that asked for it.
  *
  * The path after the prefix reaches the Mojang host unchanged:
- * /api/proxy/mojang/<prefix>/<hash> serves the object at
+ * /api/v1/proxy/mojang/<prefix>/<hash> serves the object at
  * resources.download.minecraft.net/<prefix>/<hash>. The objects are
  * addressed by their content hash, so a cached copy never goes stale
  * and the responses are marked immutable.
  */
 export const apiProxyMojangGet = () =>
-  new Elysia().get('/api/proxy/mojang/*', async ({ request, params }) => {
+  new Elysia().get('/api/v1/proxy/mojang/*', async ({ request, params }) => {
     const upstream = await fetch(`https://resources.download.minecraft.net/${params['*']}${new URL(request.url).search}`);
     const headers = new Headers();
     for (const name of ['content-type', 'content-length', 'etag', 'last-modified']) {

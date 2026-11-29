@@ -8,7 +8,7 @@ const providerAvatarBodySchema = z.object({ source: z.string().min(1) });
 export const internalAvatarProviderPost = (env: Env) =>
   new Elysia()
     .onBeforeHandle(requireInternalCaller(env))
-    .post('/internal/avatars/users/:userId/providers/:providerId', async ({ params, body }) => {
+    .post('/api/v1/internal/avatars/users/:userId/providers/:providerId', async ({ params, body }) => {
       const parsed = providerAvatarBodySchema.safeParse(body);
       if (!parsed.success) throw parsed.error;
       return { url: await storeProviderAvatar(env, params.userId, params.providerId, parsed.data.source) };

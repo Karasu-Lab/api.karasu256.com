@@ -6,7 +6,7 @@ import { NotFoundError } from '../../../lib/errors';
 
 export const userProfileGet = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).get(
-    '/user/profile',
+    '/api/v1/user/profile',
     async ({ auth }) => {
       const user = await withDataSource(env, (dataSource) => dataSource.getRepository(User).findOneBy({ id: auth!.userId }));
       if (!user) throw new NotFoundError();

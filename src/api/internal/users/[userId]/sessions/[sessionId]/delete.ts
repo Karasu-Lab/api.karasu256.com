@@ -7,7 +7,7 @@ export const internalUserSessionDelete = (env: Env) =>
   new Elysia()
     .onParse(parseRawJson)
     .onBeforeHandle(requireInternalUser(env))
-    .delete('/internal/users/:userId/sessions/:sessionId', async ({ params, set }) => {
+    .delete('/api/v1/internal/users/:userId/sessions/:sessionId', async ({ params, set }) => {
       const revoked = await revokeActiveSession(env, params.userId, params.sessionId);
       if (!revoked) throw new NotFoundError('Not found');
       set.status = 204;

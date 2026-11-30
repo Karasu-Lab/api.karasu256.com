@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.1.0...v1.2.0) (2026-11-30)
+
+
+### Features
+
+* move permissions to D1 and reach auth data through api-auth.karasu256.com ([7b9ef0b](https://github.com/Karasu-Lab/api.karasu256.com/commit/7b9ef0b737889944b960dfc3e068cc53a1da9b17))
+
 ## [1.1.0](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.0.0...v1.1.0) (2026-11-29)
 
 

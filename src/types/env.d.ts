@@ -5,9 +5,10 @@ declare global {
     APP_ENV: 'local' | 'preview' | 'production';
     SERVER_VERSION?: string;
     CDN_DB: D1Database;
+    DB: D1Database;
+    HYPERDRIVE: Hyperdrive;
     AUTH_URL: string;
     CDN_BASE_URL: string;
-    DATABASE_URL: string;
     INTERNAL_API_SECRET: string;
     VERCEL_PROTECTION_BYPASS_SECRET?: string;
     GH_TOKEN?: string;

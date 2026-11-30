@@ -19,6 +19,19 @@
       "database_id": "e93f1613-53f1-4dd5-8fc6-2621e08732b3",
       "migrations_dir": "migrations",
     },
+    {
+      "binding": "DB",
+      "database_name": "api-karasu256-com",
+      "database_id": "8aca1575-f9c0-488f-953e-2f697ba28d81",
+      "migrations_dir": "db-migrations",
+    },
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "799313c0c0e543aaa416e39df796ade4",
+      "localConnectionString": "postgres://postgres:postgres@localhost:5433/karasu256",
+    },
   ],
   "env": {
     "dev": {
@@ -31,6 +44,12 @@
           "database_name": "cdn-db-preview",
           "database_id": "ef96d0db-8ae5-4cd1-9885-6f9442695c59",
           "migrations_dir": "migrations",
+        },
+        {
+          "binding": "DB",
+          "database_name": "dev-api-karasu256-com",
+          "database_id": "476c641f-6bef-49aa-8f9b-8a6074887480",
+          "migrations_dir": "db-migrations",
         },
       ],
       "vars": {
@@ -46,13 +65,17 @@
           "database_name": "api-local",
           "migrations_dir": "migrations",
         },
+        {
+          "binding": "DB",
+          "database_name": "api-local-db",
+          "migrations_dir": "db-migrations",
+        },
       ],
       "vars": {
         "APP_ENV": "local",
         "GIT_BRANCH": "local",
         "AUTH_URL": "http://localhost:8790",
         "CDN_BASE_URL": "http://localhost:8788",
-        "DATABASE_URL": "postgres://postgres:postgres@localhost:5433/karasu256",
         "INTERNAL_API_SECRET": "local-development-internal-api-secret",
         "FIREBASE_ADMIN_PROJECT_ID": "demo-local",
         "FIREBASE_ADMIN_CLIENT_EMAIL": "firebase-adminsdk@demo-local.iam.gserviceaccount.com",

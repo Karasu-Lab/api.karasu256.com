@@ -2,8 +2,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { PermissionService, type RouteAuthContext } from '@karasu-lab/api-permissions';
 import { z } from 'zod';
 import { vercelProtectionBypassHeaders } from '@karasu-lab/utils/server/vercel-bypass';
-import { withDataSource } from '../db/data-source';
-import { TypeOrmPermissionRepository } from '../db/typeorm-permission-repository';
+import { D1PermissionRepository } from '../repositories/permission-repository';
 
 const oauthTokenClaimsSchema = z.object({
   sub: z.string().min(1),
@@ -32,7 +31,7 @@ export async function verifyApiKey(token: string, env: Env): Promise<{ userId: s
   });
   if (!res.ok) return null;
   const { userId, keyId } = (await res.json()) as { userId: string; keyId: string };
-  const permissionIds = await withDataSource(env, (dataSource) => new PermissionService(new TypeOrmPermissionRepository(dataSource)).resolve(keyId));
+  const permissionIds = await new PermissionService(new D1PermissionRepository(env.DB)).resolve(keyId);
   return { userId, keyId, permissionIds };
 }
 

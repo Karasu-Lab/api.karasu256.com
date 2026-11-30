@@ -17,12 +17,8 @@ const OTHER_USER_ID = 'user-2';
 const keyPermissions = vi.hoisted(() => new Map<string, string[]>());
 const apiKeys = vi.hoisted(() => new Map<string, { userId: string; keyId: string }>());
 
-vi.mock('../src/db/data-source', () => ({
-  withDataSource: async (_env: unknown, work: (dataSource: unknown) => Promise<unknown>) => work({}),
-}));
-
-vi.mock('../src/db/typeorm-permission-repository', () => ({
-  TypeOrmPermissionRepository: class {},
+vi.mock('../src/repositories/permission-repository', () => ({
+  D1PermissionRepository: class {},
 }));
 
 vi.mock('@karasu-lab/api-permissions', () => ({

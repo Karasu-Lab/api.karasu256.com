@@ -6,12 +6,6 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appAuthConfigSchema, verifyAppToken, type AppAuthConfig } from '../src/lib/app-auth';
 import { verifySessionJwt } from '../src/lib/auth';
 
-vi.mock('../src/db/data-source', () => ({
-  withDataSource: async () => {
-    throw new Error('database is not available in this test');
-  },
-}));
-
 vi.mock('@karasu-lab/api-permissions', () => ({
   PermissionService: class {
     async resolve() {

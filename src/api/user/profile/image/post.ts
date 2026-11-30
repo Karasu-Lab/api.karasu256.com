@@ -1,9 +1,8 @@
 import { Elysia, t } from 'elysia';
-import { withDataSource } from '../../../../db/data-source';
-import { User } from '../../../../db/entities/user';
 import { deriveAuth, requirePermission } from '../../../../lib/guards';
 import { avatarKey } from '../../../../lib/images';
 import { BadRequestError, NotFoundError, PayloadTooLargeError } from '../../../../lib/errors';
+import { UserProfileRepository } from '../../../../repositories/user-profile-repository';
 
 export const userProfileImagePost = (env: Env) =>
   new Elysia().derive(deriveAuth(env)).post(
@@ -16,10 +15,7 @@ export const userProfileImagePost = (env: Env) =>
       await env.CLOUDFLARE_IMAGES.put(key, await body.file.arrayBuffer(), { httpMetadata: { contentType: body.file.type } });
 
       const image = `${env.CDN_BASE_URL}/${key}`;
-      const updated = await withDataSource(env, (dataSource) =>
-        dataSource.getRepository(User).update({ id: auth!.userId }, { image, updatedAt: new Date() })
-      );
-      if (!updated.affected) throw new NotFoundError();
+      if (!(await new UserProfileRepository(env).updateImage(auth!.userId, image))) throw new NotFoundError();
       return { image };
     },
     { beforeHandle: requirePermission('users:profile.write'), body: t.Object({ file: t.File() }) }

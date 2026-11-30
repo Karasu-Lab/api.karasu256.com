@@ -21,7 +21,6 @@ These are synced to the worker on every deploy; previews resolve the same names 
 
 | Name | Used for |
 | --- | --- |
-| `DATABASE_URL` | Connection string of the database the API serves |
 | `INTERNAL_API_SECRET` | Shared secret for internal API calls |
 | `VERCEL_PROTECTION_BYPASS_SECRET` | Bypass secret for calling Vercel-protected deployments |
 

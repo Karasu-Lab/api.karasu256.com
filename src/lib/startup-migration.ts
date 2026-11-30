@@ -1,7 +1,5 @@
-import type { DataSource } from 'typeorm';
-import { withDataSource } from '../db/data-source';
-import { FirebaseUser } from '../db/entities/firebase-user';
-import { User } from '../db/entities/user';
+import { FirebaseLinkRepository } from '../repositories/firebase-link-repository';
+import { UserProfileRepository } from '../repositories/user-profile-repository';
 import { avatarPath } from './avatars';
 import { cdnUrl, getCdnFile, inspectObject, upsertCdnFile } from './cdn-files';
 import { getFirebasePhotoURL, setFirebasePhotoURL } from './firebase';
@@ -17,7 +15,7 @@ function pointsTo(url: string | null | undefined, legacyUrl: string): boolean {
   return !!url && url.split('?')[0] === legacyUrl;
 }
 
-async function migrateAvatar(env: Env, dataSource: DataSource, migration: AvatarMigration, key: string): Promise<void> {
+async function migrateAvatar(env: Env, migration: AvatarMigration, key: string): Promise<void> {
   const match = migration.source.exec(key);
   if (!match) return;
   const userId = match[1];
@@ -40,18 +38,16 @@ async function migrateAvatar(env: Env, dataSource: DataSource, migration: Avatar
   const legacyUrl = cdnUrl(env, key);
   const nextUrl = `${cdnUrl(env, target)}?v=${source.sha256.slice(0, 16)}`;
 
-  const users = dataSource.getRepository(User);
-  const user = await users.findOne({ where: { id: userId }, select: { id: true, image: true } });
+  const profiles = new UserProfileRepository(env);
+  const user = await profiles.findImage(userId);
   if (pointsTo(user?.image, legacyUrl)) {
-    await users.update({ id: userId }, { image: nextUrl, updatedAt: new Date() });
+    await profiles.updateImage(userId, nextUrl);
   }
 
-  const link = await dataSource
-    .getRepository(FirebaseUser)
-    .findOne({ where: { userId }, select: { firebaseUid: true } });
-  if (!link?.firebaseUid) return;
-  if (pointsTo(await getFirebasePhotoURL(env, link.firebaseUid), legacyUrl)) {
-    await setFirebasePhotoURL(env, link.firebaseUid, nextUrl);
+  const firebaseUid = await new FirebaseLinkRepository(env).findUid(userId);
+  if (!firebaseUid) return;
+  if (pointsTo(await getFirebasePhotoURL(env, firebaseUid), legacyUrl)) {
+    await setFirebasePhotoURL(env, firebaseUid, nextUrl);
   }
 }
 
@@ -82,15 +78,13 @@ async function runAvatarMigration(env: Env, migration: AvatarMigration): Promise
   });
 
   if (listed.objects.some((object) => migration.source.test(object.key))) {
-    await withDataSource(env, async (dataSource) => {
-      for (const object of listed.objects) {
-        try {
-          await migrateAvatar(env, dataSource, migration, object.key);
-        } catch (error) {
-          console.error(`Startup migration ${migration.name} failed for ${object.key}`, error);
-        }
+    for (const object of listed.objects) {
+      try {
+        await migrateAvatar(env, migration, object.key);
+      } catch (error) {
+        console.error(`Startup migration ${migration.name} failed for ${object.key}`, error);
       }
-    });
+    }
   }
 
   if (listed.truncated) {

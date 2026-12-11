@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.2.0...v1.3.0) (2026-12-11)
+
+
+### Features
+
+* apply the local D1 migrations when starting dev ([005075b](https://github.com/Karasu-Lab/api.karasu256.com/commit/005075b922792a800a957ff0f98ee63aed6ec9d4))
+
 ## [1.2.0](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.1.0...v1.2.0) (2026-11-30)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.3.0...v1.3.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* add the session client to the auth session type ([4ac0ec1](https://github.com/Karasu-Lab/api.karasu256.com/commit/4ac0ec1dd1703823d50755860e3d0c7dc2471df2))
+
 ## [1.3.0](https://github.com/Karasu-Lab/api.karasu256.com/compare/v1.2.0...v1.3.0) (2026-12-11)
 
 

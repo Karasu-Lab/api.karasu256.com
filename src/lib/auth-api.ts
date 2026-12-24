@@ -7,6 +7,7 @@ export interface AuthSession {
   userId: string;
   ipAddress: string | null;
   userAgent: string | null;
+  client: { platform: string | null; application: string | null };
   createdAt: string;
   updatedAt: string;
   expiresAt: string;
